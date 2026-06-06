@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura &amp; Bloom | Elevate Your Natural Beauty</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Add GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#41493b",
+                        "surface": "#faf9f6",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline": "#747878",
+                        "surface-container-high": "#e9e8e5",
+                        "primary": "#000000",
+                        "surface-dim": "#dbdad7",
+                        "on-background": "#1a1c1a",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#faf9f6",
+                        "primary-fixed": "#e5e2e1",
+                        "outline-variant": "#c4c7c7",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#dde6d2",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#161e12",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e0",
+                        "on-surface-variant": "#444748",
+                        "on-secondary-container": "#745c00",
+                        "inverse-on-surface": "#f2f1ee",
+                        "inverse-surface": "#2f312f",
+                        "tertiary-fixed-dim": "#c0c9b7",
+                        "secondary": "#735c00",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-container-low": "#f4f3f1",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "tertiary-container": "#161e12",
+                        "surface-container": "#efeeeb",
+                        "on-tertiary-container": "#7e8776",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "background": "#faf9f6",
+                        "surface-container-highest": "#e3e2e0",
+                        "on-surface": "#1a1c1a",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-primary-fixed-variant": "#474746",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem",
+                        "3xl": "24px"
+                    },
+                    "spacing": {
+                        "unit-sm": "8px",
+                        "margin-mobile": "20px",
+                        "unit-xs": "4px",
+                        "margin-desktop": "64px",
+                        "unit-xl": "64px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit-md": "16px",
+                        "unit-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "label-md": ["Montserrat"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .nav-line-reveal {
+                @apply relative;
+            }
+            .nav-line-reveal::after {
+                content: '';
+                @apply absolute bottom-[-4px] left-1/2 w-0 h-[1px] bg-secondary-fixed-dim transition-all duration-300 ease-in-out -translate-x-1/2;
+            }
+            .nav-line-reveal:hover::after,
+            .nav-active::after {
+                @apply w-full;
+            }
+        }
+
+        /* Carousel Styles */
+        .cards-carousel {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        .carousel-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out;
+            transform-origin: 50% 100%;
+            will-change: transform, opacity;
+            cursor: grab;
+        }
+        .carousel-card:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-surface-variant selection:text-primary">
+<section id="home">
+    <!-- TopNavBar Shared Component -->
+<header class="w-full top-0 sticky z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(26,26,26,0.04)]">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit-md max-w-container-max mx-auto">
+<!-- Brand Logo -->
+<a class="font-display-lg text-headline-sm tracking-tight text-primary dark:text-on-primary hover:opacity-80 transition-all duration-300" href="index.html">
+            Aura &amp; Bloom
+        </a>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-gutter">
+<!-- Active Item -->
+<a class="font-label-md text-label-md text-primary dark:text-on-primary border-b border-secondary-fixed-dim pb-1 font-semibold nav-active scale-95 transition-transform duration-200" href="#home">
+                Home
+            </a>
+<!-- Inactive Items -->
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary transition-colors duration-300 nav-line-reveal" href="#services">
+                Services
+            </a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary transition-colors duration-300 nav-line-reveal" href="#gallery">
+                Gallery
+            </a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary transition-colors duration-300 nav-line-reveal" href="#contact">
+                Contact
+            </a>
+</nav>
+<!-- Trailing Action -->
+<a class="hidden md:inline-flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md uppercase tracking-[0.1em] px-6 py-3 hover:bg-on-surface-variant transition-colors duration-300" href="#contact">
+            Book Appointment
+        </a>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main>
+<!-- Hero Section: Interactive Animation Canvas -->
+<section class="relative w-full h-[870px] min-h-[600px] flex items-center justify-center overflow-hidden bg-surface">
+<!-- Interactive Canvas Background for Salon Tools -->
+<div aria-hidden="true" class="absolute inset-0 w-full h-full z-0 pointer-events-none opacity-60">
+<canvas class="w-full h-full block" id="salon-tools-canvas"></canvas>
+</div>
+<!-- Hero Content -->
+<div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col items-center text-center gap-unit-lg">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary leading-tight">
+                Elevate Your Natural Beauty
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                A sanctuary for self-care. Experience professional craftsmanship in a setting designed for your absolute tranquility.
+            </p>
+<a class="inline-flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md uppercase tracking-[0.1em] px-8 py-4 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 mt-4" href="#contact">
+                Book Appointment
+            </a>
+</div>
+</section>
+<!-- About Section -->
+<section class="w-full py-unit-xl md:py-[120px] bg-surface" id="about">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 md:col-start-2 flex flex-col gap-unit-md order-2 md:order-1 mt-unit-lg md:mt-0">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-widest">Our Philosophy</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Wellness meets effortless elegance.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        At Aura &amp; Bloom, we believe that true beauty stems from inner calm. Our approach pairs expert techniques with a serene, minimalist environment to restore both your confidence and your composure. Every treatment is a deliberate step towards elevating your natural grace.
+                    </p>
+</div>
+<div class="md:col-span-5 md:col-start-8 order-1 md:order-2 relative group">
+<div class="absolute inset-0 bg-surface-variant/30 translate-x-4 translate-y-4 -z-10 transition-transform group-hover:translate-x-6 group-hover:translate-y-6 duration-500"></div>
+<img alt="Minimalist salon products" class="w-full h-[500px] object-cover shadow-[0_8px_40px_rgba(26,26,26,0.06)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsx0qRAoK-wdlM6U7qkalpMyWoS04LYlOIRq77LJwhGiIa_UOSbyBkbR2wIfpmxmCwXGxtgv8gajFbix4k6c0ojVVnTRdpqc7xdA-dpVQ7bQuYO559uf2AeA6I-nU9X9Hs09Oupov_qyDD48iqrHppkgAG4cDEyT4gCym4kaxixI34JrbAoko9oEr7KKrTpx7gC0g7bAlR7z5NKHG3vDX2M2-Vf7wymae6CoTruvF4LQZu-7dBzvSo15fYhFnYjtjkOUHPbE7hvWY"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Preview -->
+<section class="w-full py-unit-xl md:py-[120px] bg-surface-container-low" id="services">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col items-center text-center mb-unit-xl gap-unit-sm">
+<h2 class="font-headline-lg text-headline-lg text-primary">Curated Services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    Tailored treatments designed to refine and rejuvenate.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Service Card 1 -->
+<div class="group relative flex flex-col bg-surface overflow-hidden shadow-[0_4px_30px_rgba(26,26,26,0.02)] hover:shadow-[0_12px_40px_rgba(26,26,26,0.06)] transition-all duration-500">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+<img alt="Hair design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4jYfPzUPXW6hJ6Bfh7Q4YjLPGHPGkktpzVX5ZnOeVUShadLzyF4OECHwpMoUE8HQjE8HvYTVnonI-skHNcvkRCwusySYX79-0Fm_BG6ZQIoqoSZRVaUb47pWayPc5uPjimpZnzG3D64IRCzVfKR3DrMwALpdJxYaTDglcf1b7h2YlFvDOmPx4oZOzOUO8tAMsDHfxZLFBnmdFuzOejnkcP8t-5MjoKN68f47rRZoUoj1UOhZeluR9uYc-DjId1Fn1lHYirhqn50s"/>
+</div>
+<div class="p-unit-lg flex flex-col items-center text-center flex-grow bg-surface relative z-20 -mt-6 mx-4 mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Hair Design</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Precision cuts and bespoke color artistry to enhance your natural features.</p>
+<a class="inline-flex items-center font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-on-surface-variant hover:border-on-surface-variant transition-colors" href="#">
+                            Learn More
+                        </a>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="group relative flex flex-col bg-surface overflow-hidden shadow-[0_4px_30px_rgba(26,26,26,0.02)] hover:shadow-[0_12px_40px_rgba(26,26,26,0.06)] transition-all duration-500 md:translate-y-8">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+<img alt="Skin therapy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlBpV6t29cE1B3fWrUWjJWjvD_knDPtwQcPI8QMYhRz-yQGADgpEJ_y3_E9b0ykk9cdssappkk6ZV7SLl4oWzAijI41lVgPWIArn2jd6HR4etqHi3x5u3rFrPsi45KbcWA___k986FnMTJI28tqwSI8yt6sFReX2S0pzfUFFxjnHR0k5Evk--xPwJRk3HkeHXkWGDfjQL51Ck3wzcBqQVENXJATLOuccKHZb-fD1Slfgijuug2Jq7g_7FpFo-IitIBo-fVY-Psn_8"/>
+</div>
+<div class="p-unit-lg flex flex-col items-center text-center flex-grow bg-surface relative z-20 -mt-6 mx-4 mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Skin Therapy</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Advanced facial treatments utilizing premium botanicals for a radiant complexion.</p>
+<a class="inline-flex items-center font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-on-surface-variant hover:border-on-surface-variant transition-colors" href="#">
+                            Learn More
+                        </a>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="group relative flex flex-col bg-surface overflow-hidden shadow-[0_4px_30px_rgba(26,26,26,0.02)] hover:shadow-[0_12px_40px_rgba(26,26,26,0.06)] transition-all duration-500">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+<img alt="Nail care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1hKX7YzhPYQ3iljunzlKAeznK2V_PSDmq0-Rsl0nZdlMfmor7r1EhYJmeeQ6biKrUQtXLN5PGigQ1HHIQ-FeWNk7vLBoq2_p6AR9z5a-2c0eE6U0SRrDhj2UKMIDCzIpFfrimD104HHVauKVhuRhVihwtVywLpA9KwCvYu7726-QrPbstCca-Pr9xIhnfaAxBFHljO79t0Oja5kkBken-Oa59h8dVihG1DgdeQHEx3z4H0cJM2J-BzK-TiNzS9LWkHdArDD5lhlw"/>
+</div>
+<div class="p-unit-lg flex flex-col items-center text-center flex-grow bg-surface relative z-20 -mt-6 mx-4 mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Nail Care</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Meticulous manicures and pedicures focused on nail health and elegant finishes.</p>
+<a class="inline-flex items-center font-label-sm text-label-sm uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-on-surface-variant hover:border-on-surface-variant transition-colors" href="#">
+                            Learn More
+                        </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials (Card Stack) -->
+<section class="w-full py-unit-xl md:py-[120px] bg-surface relative overflow-hidden flex flex-col items-center justify-center min-h-screen">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-surface-container-low opacity-50 -skew-x-12 translate-x-20 z-0"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 w-full flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24">
+<div class="flex flex-col gap-unit-sm text-center md:text-left max-w-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Client Stories</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Experiences from those who have found their sanctuary with us. Swipe to read more.</p>
+</div>
+<!-- Carousel Container -->
+<div class="relative w-[260px] h-[380px] cards-carousel" id="testimonialCarousel">
+<!-- Card 3 -->
+<div class="carousel-card bg-surface-container-lowest rounded-3xl overflow-hidden shadow-xl border border-surface-variant/50 flex flex-col" data-index="2">
+<div class="h-2/5 overflow-hidden">
+<img alt="Skin treatment" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0Lho8MZcLHiTxjOSQsyfd0_yYkUpgQgwdk6v4D02k_AFS1saarKlpvFcBhqQZbvzztAEp6PZJFWxAH-6X6q22yMVL2HMZ34SoQ6gXlUUmN0fCTYBstf1G5-VjAdBCOQcsi7feQFJi9aOdzXd_jL8EXcReF7zgZNYfXUZ4Qm0Jl7gGBtJ4rb-ihsZ-02PLJa_O7wqsyxCf-lpUnfl8TBUuUYerTgQKDCLFKoBHUA7DCxQiys5Y31dlvMpn1mNmuTKgXdpoPIz6OJ0"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<p class="font-body-md text-sm text-primary italic">"A truly transformative experience. The skin therapy treatments are both relaxing and incredibly effective."</p>
+<div class="mt-4">
+<p class="font-label-md text-sm text-primary font-bold">— Sophia L.</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="carousel-card bg-surface-container-lowest rounded-3xl overflow-hidden shadow-xl border border-surface-variant/50 flex flex-col" data-index="1">
+<div class="h-2/5 overflow-hidden">
+<img alt="Hair styling" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTmJJWKg1VLL8OUE1YRfayowgTEIa91RnTcJOllZBTB8yeQeuJB53hduOaxyhIKQO8Pt9r7h9W38vpe5-nJBLHwsNI_O4qcY_qVrU2DibBUsicdYGQAW2cYj8LvA0FEwj2m8_1dpK6dpqKbaCrTRqw11Bd9QAVJ4MwdIxICK1iU71PGwMhWGuaq1wI-LkvkSM2SIS2df_-_ayFOYzW0rPnquObY4qA_2vFvs1VuzMmCj4A_eGTn7_HqOZ8aKn4VBygilb1MRTXt5A"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<p class="font-body-md text-sm text-primary italic">"The level of artistry here is unmatched. They don't just follow trends; they understand what works for your unique features."</p>
+<div class="mt-4">
+<p class="font-label-md text-sm text-primary font-bold">— Marcus A.</p>
+</div>
+</div>
+</div>
+<!-- Card 1 -->
+<div class="carousel-card bg-surface-container-lowest rounded-3xl overflow-hidden shadow-xl border border-surface-variant/50 flex flex-col" data-index="0">
+<div class="h-2/5 overflow-hidden">
+<img alt="Salon interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZJPsagvjusQrdhFOZ1OVhGVxVLc-R-sqWpUsuv3yxiaD_06wnWTQL9wfTM6bB4Ev8p7-Eta8tQAKkcz795XNNVwX2i2GwAycdtWejsScMeIbNQlMlR7nPWXWi56nuMJiPAEfC4rIf1XM9SzmwWaKZEOwhAj_ymfCB_-HzuhciYYL6gRUNX3OThX6F1cTIzZLuqETF4jR69ac9vR5jsW-p_VAH2Lgprz8wbMu6NTmAJs5Fn5RbvYbDbt3y57-9ughuNjAlXVkhID0"/>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<p class="font-body-md text-sm text-primary italic">"Aura &amp; Bloom is more than a salon; it's a retreat. The attention to detail and the serene atmosphere make every visit an absolute luxury."</p>
+<div class="mt-4">
+<p class="font-label-md text-sm text-primary font-bold">— Elena R.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shared Component -->
+<footer class="w-full bg-surface-container-low dark:bg-tertiary-container">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-unit-xl max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1 flex flex-col gap-unit-md">
+<a class="font-display-lg text-headline-sm text-primary dark:text-on-tertiary-container hover:text-secondary transition-colors" href="#">
+                Aura &amp; Bloom
+            </a>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-fixed-variant mt-4">
+                Elevating your natural beauty through quiet luxury and mindful care.
+            </p>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col md:flex-row gap-gutter md:justify-center">
+<div class="flex flex-col gap-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">Careers</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary transition-colors" href="#">FAQ</a>
+</div>
+</div>
+<div class="col-span-1 md:col-span-1 flex items-end md:justify-end mt-unit-md md:mt-0">
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-fixed-variant text-sm">
+                © 2024 Aura &amp; Bloom. All rights reserved.
+            </p>
+</div>
+</div>
+</footer>
+<script>
+    // Salon Tools Canvas Animation Implementation
+    document.addEventListener("DOMContentLoaded", () => {
+        const canvas = document.getElementById('salon-tools-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        const tools = [];
+        const numTools = 45; // Density for a premium feel
+        
+        const spriteSheet = new Image();
+        spriteSheet.src = 'https://lh3.googleusercontent.com/aida/AP1WRLsxwfbUftZEUXQEpsCX-G15WSClmTYX-0_dwjM9lq1wHhPymxao1iZdfkN_jM5st2B5pyBFqROFZYybPvh9Uwy5hZpWXDiD8xCVNMzSt0nbDwTyCMURG1Qvv0iPoJsAZbjLTy4_NGM7agoJr3_K8aws-4A3drIze3gHmTNjntf5SmPtdBvO8AjydBgBcflMgze1MS8Wz1DYaIR57THXm95FEIsTGNWJohP_qvjX1gpcZShm36sG4FGzlBQ';
+        
+        const cols = 5; // Assuming 5x5 grid for salon tools based on standard asset sheets
+        const rows = 5;
+
+        function resize() {
+            width = canvas.parentElement.clientWidth;
+            height = canvas.parentElement.clientHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class SalonTool {
+            constructor() {
+                this.init(true);
+            }
+
+            init(firstLoad = false) {
+                this.direction = Math.random() > 0.5 ? 1 : -1;
+                this.scale = 0.2 + Math.random() * 0.35;
+                this.speed = (0.3 + Math.random() * 0.8) * this.direction;
+                
+                // Horizontal position
+                if (firstLoad) {
+                    this.x = Math.random() * width;
+                } else {
+                    this.x = this.direction === 1 ? -100 : width + 100;
+                }
+                
+                // Vertical distribution
+                this.y = Math.random() * height;
+                
+                // Random sprite selection
+                this.spriteCol = Math.floor(Math.random() * cols);
+                this.spriteRow = Math.floor(Math.random() * rows);
+                
+                // Floating physics
+                this.floatCycle = Math.random() * Math.PI * 2;
+                this.floatSpeed = 0.01 + Math.random() * 0.02;
+                this.floatAmplitude = 15 + Math.random() * 25;
+                
+                // Rotation physics
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.01;
+                
+                // Interaction
+                this.targetX = this.x;
+                this.targetY = this.y;
+            }
+
+            update() {
+                this.x += this.speed;
+                this.floatCycle += this.floatSpeed;
+                this.rotation += this.rotationSpeed;
+                
+                // Reset if offscreen
+                if ((this.direction === 1 && this.x > width + 150) || 
+                    (this.direction === -1 && this.x < -150)) {
+                    this.init();
+                }
+            }
+
+            draw() {
+                if (!spriteSheet.complete) return;
+
+                ctx.save();
+                
+                const bob = Math.sin(this.floatCycle) * this.floatAmplitude * this.scale;
+                ctx.translate(this.x, this.y + bob);
+                ctx.rotate(this.rotation);
+
+                const spriteW = spriteSheet.width / cols;
+                const spriteH = spriteSheet.height / rows;
+                
+                ctx.scale(this.scale, this.scale);
+                ctx.globalAlpha = 0.4 + (this.scale * 0.5); // Depth effect through alpha
+
+                ctx.drawImage(
+                    spriteSheet,
+                    this.spriteCol * spriteW,
+                    this.spriteRow * spriteH,
+                    spriteW,
+                    spriteH,
+                    -spriteW / 2,
+                    -spriteH / 2,
+                    spriteW,
+                    spriteH
+                );
+
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < numTools; i++) {
+            tools.push(new SalonTool());
+        }
+
+        spriteSheet.onload = () => {
+            gsap.ticker.add(() => {
+                ctx.clearRect(0, 0, width, height);
+                // Sort by scale for pseudo-3D
+                tools.sort((a, b) => a.scale - b.scale);
+                tools.forEach(tool => {
+                    tool.update();
+                    tool.draw();
+                });
+            });
+        };
+    });
+
+    // Testimonial Card Stack Carousel Logic
+    document.addEventListener("DOMContentLoaded", () => {
+        const carousel = document.getElementById('testimonialCarousel');
+        if (!carousel) return;
+
+        const cards = Array.from(carousel.querySelectorAll('.carousel-card'));
+        let isDragging = false;
+        let startX = 0;
+        let currentTranslateX = 0;
+        let activeCardIndex = 0;
+        const numCards = cards.length;
+
+        function updateCards() {
+            cards.forEach((card, index) => {
+                let pos = (index - activeCardIndex + numCards) % numCards;
+                
+                if (pos !== 0) {
+                     card.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out, z-index 0s 0.25s';
+                }
+
+                if (pos === 0) {
+                    card.style.zIndex = 30;
+                    if(!isDragging) {
+                        card.style.transform = `translateX(0px) scale(1) translateY(0px) rotate(0deg)`;
+                        card.style.opacity = '1';
+                        card.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out';
+                    }
+                } else if (pos === 1) {
+                    card.style.zIndex = 20;
+                    card.style.transform = `translateX(0px) scale(0.95) translateY(15px) rotate(-2deg)`;
+                    card.style.opacity = '0.9';
+                } else if (pos === 2) {
+                    card.style.zIndex = 10;
+                    card.style.transform = `translateX(0px) scale(0.9) translateY(30px) rotate(2deg)`;
+                    card.style.opacity = '0.7';
+                }
+            });
+        }
+
+        updateCards();
+
+        const handleDragStart = (e) => {
+            startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+            isDragging = true;
+            cards[activeCardIndex].style.transition = 'none';
+        };
+
+        const handleDragMove = (e) => {
+            if (!isDragging) return;
+            let currentX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            currentTranslateX = currentX - startX;
+            const activeCard = cards[activeCardIndex];
+            const rotate = currentTranslateX * 0.05;
+            activeCard.style.transform = `translateX(${currentTranslateX}px) scale(1) translateY(0px) rotate(${rotate}deg)`;
+        };
+
+        const handleDragEnd = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            const activeCard = cards[activeCardIndex];
+            activeCard.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out';
+
+            if (Math.abs(currentTranslateX) > 100) {
+                const direction = currentTranslateX > 0 ? 1 : -1;
+                activeCard.style.transform = `translateX(${direction * window.innerWidth}px) scale(0.9) rotate(${direction * 15}deg)`;
+                activeCard.style.opacity = '0';
+                setTimeout(() => {
+                    activeCardIndex = (activeCardIndex + 1) % numCards;
+                    updateCards();
+                }, 300);
+            } else {
+                updateCards();
+            }
+            currentTranslateX = 0;
+        };
+
+        carousel.addEventListener('mousedown', handleDragStart);
+        carousel.addEventListener('touchstart', handleDragStart, { passive: true });
+        document.addEventListener('mousemove', handleDragMove);
+        document.addEventListener('touchmove', handleDragMove, { passive: false });
+        document.addEventListener('mouseup', handleDragEnd);
+        document.addEventListener('touchend', handleDragEnd);
+    });
+</script>
+</section>
+</body></html>
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura &amp; Bloom - Services &amp; Pricing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Line reveal animation for nav */
+        .nav-link {
+            position: relative;
+            display: inline-block;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 50%;
+            background-color: theme('colors.secondary');
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Subtle fade-in animation for content */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#41493b",
+                        "surface": "#faf9f6",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline": "#747878",
+                        "surface-container-high": "#e9e8e5",
+                        "primary": "#000000",
+                        "surface-dim": "#dbdad7",
+                        "on-background": "#1a1c1a",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#faf9f6",
+                        "primary-fixed": "#e5e2e1",
+                        "outline-variant": "#c4c7c7",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#dde6d2",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#161e12",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e0",
+                        "on-surface-variant": "#444748",
+                        "on-secondary-container": "#745c00",
+                        "inverse-on-surface": "#f2f1ee",
+                        "inverse-surface": "#2f312f",
+                        "tertiary-fixed-dim": "#c0c9b7",
+                        "secondary": "#735c00",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-container-low": "#f4f3f1",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "tertiary-container": "#161e12",
+                        "surface-container": "#efeeeb",
+                        "on-tertiary-container": "#7e8776",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "background": "#faf9f6",
+                        "surface-container-highest": "#e3e2e0",
+                        "on-surface": "#1a1c1a",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-primary-fixed-variant": "#474746",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-sm": "8px",
+                        "margin-mobile": "20px",
+                        "unit-xs": "4px",
+                        "margin-desktop": "64px",
+                        "unit-xl": "64px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit-md": "16px",
+                        "unit-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "label-md": ["Montserrat"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+
+
+
+</div>
+<section id="gallery">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center w-full px-margin-mobile md:px-margin-desktop py-unit-xl max-w-container-max mx-auto space-y-unit-xl">
+<!-- Header Section -->
+<header class="text-center w-full max-w-2xl fade-in-up" style="animation-delay: 0.1s;">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-unit-md">Our Services</h1>
+<p class="font-body-md text-body-lg text-on-surface-variant">
+                Experience quiet luxury. Our curated treatments are designed to elevate your natural beauty in a sanctuary of calm.
+            </p>
+</header>
+<!-- Services Container (Bento/Asymmetric Layout) -->
+<div class="w-full grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Category: Hair -->
+<section class="md:col-span-12 grid grid-cols-1 md:grid-cols-12 gap-gutter items-center fade-in-up" style="animation-delay: 0.2s;">
+<div class="md:col-span-5 aspect-[4/5] md:aspect-square rounded-DEFAULT overflow-hidden shadow-[0_4px_30px_rgba(26,26,26,0.04)]">
+<img alt="Hair Styling" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="A softly lit, modern salon setting focusing on hair styling. A stylist's hands delicately working on a client's hair, catching the natural light pouring in from a large window. The environment is minimalist and luxurious, featuring a soft cream and charcoal color palette. The overall mood is calm, professional, and sophisticated, reflecting a high-end quiet luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQEiXCoZgK0ORpX6N1TQ7eSZysik9fxxLsfEVhBMsig24SD72qAInoIP3SEDQnBBoTN8B5MrGUpkJ6wljJCun3KQWP67uGEKUtuEohYhrhh942hJNkUzm_XgfnzamDPNNlzutUTv5Jl8B-VhY3QAn8YnivC2AbLIUVlePdqKiZYiWHhUsyjlLH9ZPijXR8GOpx9OkweK8A8ZmfLo9Z9GrgTEBbqia7JNCNsFdgnKyhghmTfikRTB5cElxRlG3VefPVix0ZhXPmfSA"/>
+</div>
+<div class="md:col-span-7 flex flex-col space-y-unit-md md:pl-unit-lg">
+<div class="inline-block bg-surface-container-high px-3 py-1 text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase mb-2">Hair Studio</div>
+<h2 class="font-headline-lg text-headline-lg text-primary border-b border-surface-variant pb-unit-sm">Artistry in Motion</h2>
+<ul class="space-y-unit-md mt-unit-md">
+<li class="flex justify-between items-start group">
+<div class="flex-grow pr-4">
+<h3 class="font-headline-sm text-body-lg text-primary group-hover:text-secondary transition-colors">Bespoke Cut &amp; Style</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">A tailored approach to your unique features, including a wash and signature blowout.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 mt-2 block">60 mins</span>
+</div>
+<div class="font-headline-md text-headline-sm text-primary flex-shrink-0 text-right">
+                                from $95
+                            </div>
+</li>
+<li class="flex justify-between items-start group">
+<div class="flex-grow pr-4">
+<h3 class="font-headline-sm text-body-lg text-primary group-hover:text-secondary transition-colors">Dimensional Color</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Balayage or strategic foil placement for natural, lived-in depth and radiance.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 mt-2 block">120+ mins</span>
+</div>
+<div class="font-headline-md text-headline-sm text-primary flex-shrink-0 text-right">
+                                from $220
+                            </div>
+</li>
+</ul>
+</div>
+</section>
+<!-- Category: Skin -->
+<section class="md:col-span-12 grid grid-cols-1 md:grid-cols-12 gap-gutter items-center mt-unit-xl fade-in-up" style="animation-delay: 0.3s;">
+<!-- Order reversed on desktop for asymmetric feel -->
+<div class="md:col-span-7 flex flex-col space-y-unit-md md:pr-unit-lg order-2 md:order-1 mt-unit-md md:mt-0">
+<div class="inline-block bg-surface-container-high px-3 py-1 text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase mb-2 self-start">Skin Clinic</div>
+<h2 class="font-headline-lg text-headline-lg text-primary border-b border-surface-variant pb-unit-sm">Radiant Renewal</h2>
+<ul class="space-y-unit-md mt-unit-md">
+<li class="flex justify-between items-start group">
+<div class="flex-grow pr-4">
+<h3 class="font-headline-sm text-body-lg text-primary group-hover:text-secondary transition-colors">Aura Signature Facial</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Deep cleansing, exfoliation, and a custom mask tailored to your skin's immediate needs.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 mt-2 block">75 mins</span>
+</div>
+<div class="font-headline-md text-headline-sm text-primary flex-shrink-0 text-right">
+                                from $150
+                            </div>
+</li>
+<li class="flex justify-between items-start group">
+<div class="flex-grow pr-4">
+<h3 class="font-headline-sm text-body-lg text-primary group-hover:text-secondary transition-colors">Illuminating Peel</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">A gentle yet effective chemical exfoliation to reveal brighter, smoother skin texture.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 mt-2 block">45 mins</span>
+</div>
+<div class="font-headline-md text-headline-sm text-primary flex-shrink-0 text-right">
+                                from $120
+                            </div>
+</li>
+</ul>
+</div>
+<div class="md:col-span-5 aspect-[4/5] md:aspect-[3/4] rounded-DEFAULT overflow-hidden shadow-[0_4px_30px_rgba(26,26,26,0.04)] order-1 md:order-2">
+<img alt="Skin Care" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" data-alt="A serene spa environment focusing on skincare. A person relaxing with a fresh towel wrap, receiving a gentle facial massage. The lighting is very soft and diffused, creating a sanctuary-like atmosphere. The color palette emphasizes soft creams, warm whites, and subtle sage greens. The aesthetic is clean, minimal, and highly premium, conveying quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZyoz3lv2nNib6MP-4YcrtbATDiAMeR-D9V3pnJ2jSeyFU8FvAUdAHrzDnSm4C7bjbs5Wkd6LTB-JPbPaLaEFs8h1YHV1gG8tkbtwE_Q3EgbaUvVmRwPD_l-Abb4dVZbyQDKAm7dGEYeZZIWcnyQQY41KJY6B5_dBMHggjgru6AXWqnxo4yyr0oBBCAOLYXzCtG68YER_oMnLtNvJSlpou7CW_O3M7DIKsg_niO1eIHEtljI-O7UpdZkkQ-aTlQxl5Uh6AmuB_vV4"/>
+</div>
+</section>
+</div>
+</main>
+
+</div>
+
+</div>
+</footer>
+</section>
+</body></html>
+ 
+
+
+
+
+
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gallery - Aura &amp; Bloom</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#41493b",
+                        "surface": "#faf9f6",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline": "#747878",
+                        "surface-container-high": "#e9e8e5",
+                        "primary": "#000000",
+                        "surface-dim": "#dbdad7",
+                        "on-background": "#1a1c1a",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#faf9f6",
+                        "primary-fixed": "#e5e2e1",
+                        "outline-variant": "#c4c7c7",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#dde6d2",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#161e12",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e0",
+                        "on-surface-variant": "#444748",
+                        "on-secondary-container": "#745c00",
+                        "inverse-on-surface": "#f2f1ee",
+                        "inverse-surface": "#2f312f",
+                        "tertiary-fixed-dim": "#c0c9b7",
+                        "secondary": "#735c00",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-container-low": "#f4f3f1",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "tertiary-container": "#161e12",
+                        "surface-container": "#efeeeb",
+                        "on-tertiary-container": "#7e8776",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "background": "#faf9f6",
+                        "surface-container-highest": "#e3e2e0",
+                        "on-surface": "#1a1c1a",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-primary-fixed-variant": "#474746",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-sm": "8px",
+                        "margin-mobile": "20px",
+                        "unit-xs": "4px",
+                        "margin-desktop": "64px",
+                        "unit-xl": "64px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit-md": "16px",
+                        "unit-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "label-md": ["Montserrat"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+        }
+        .filter-btn.active {
+            background-color: theme('colors.primary');
+            color: theme('colors.on-primary');
+            border-color: theme('colors.primary');
+        }
+        /* Hide scrollbar for the horizontal gallery */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md bg-background text-on-background">
+
+</div>
+<section id="gallery">
+</nav>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Header Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-unit-xl max-w-container-max mx-auto text-center">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-unit-md">The Art of Transformation</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Explore our curated gallery of exquisite hairstyles, revitalizing skin treatments, and the serene ambiance of the Aura &amp; Bloom sanctuary.</p>
+</section>
+<!-- Filters -->
+<section class="px-margin-mobile md:px-margin-desktop mb-unit-lg max-w-container-max mx-auto flex justify-center flex-wrap gap-unit-sm">
+<button class="filter-btn active px-6 py-2 border border-outline-variant rounded-full font-label-md text-label-md text-on-surface-variant transition-colors duration-300 hover:border-primary hover:text-primary">All</button>
+<button class="filter-btn px-6 py-2 border border-outline-variant rounded-full font-label-md text-label-md text-on-surface-variant transition-colors duration-300 hover:border-primary hover:text-primary">Hair</button>
+<button class="filter-btn px-6 py-2 border border-outline-variant rounded-full font-label-md text-label-md text-on-surface-variant transition-colors duration-300 hover:border-primary hover:text-primary">Skin</button>
+<button class="filter-btn px-6 py-2 border border-outline-variant rounded-full font-label-md text-label-md text-on-surface-variant transition-colors duration-300 hover:border-primary hover:text-primary">Salon</button>
+</section>
+<!-- Interactive Gallery -->
+<section class="px-margin-mobile md:px-margin-desktop pb-unit-xl max-w-container-max mx-auto">
+<div class="flex flex-row gap-2 md:gap-4 h-96 justify-center w-full overflow-x-auto hide-scrollbar items-center">
+<!-- Gallery Item 1 -->
+<div class="expand-item active group relative overflow-hidden rounded-3xl transition-all duration-500 ease-in-out cursor-pointer h-96 w-20 [&amp;.active]:w-96 flex-shrink-0">
+<img alt="A sophisticated and close-up portrait of a woman with perfectly styled, voluminous blonde waves." class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8KeTPXqWAAO0my3_dDT8-VKRkasUilECpvykTCdG1htyFMlAduJSk6Am-Q2SylUaOnzyBHXndpzNVeEe7ch2qCBSjAYmBS5FzqF34M0QMTus49l2e6WlBwaepUmPhiLstf5c3yCyDoNYauYR7VFEJVdUQpJ2ox-uenOOUSm2ie28AjrIC8agDiyDdFthbH6NkHknE-N7s3dAJr6MaknwVOKP0GB5_zJ44YZMPk3LJtGrEnPlgzYBkakJQ_dlrqSOd1M3neqy7K6Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-[.active]:opacity-100"></div>
+</div>
+<!-- Gallery Item 2 -->
+<div class="expand-item group relative overflow-hidden rounded-3xl transition-all duration-500 ease-in-out cursor-pointer h-96 w-20 [&amp;.active]:w-96 flex-shrink-0">
+<img alt="An interior shot of a luxurious, modern salon waiting area." class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALLEefduztWs6KlOWVxKUT7OvcrweotP0zuQQfJoKD20H_-La7eb0HI426L-ul-ELyZkZGgC9NZ3OFwCNW4BIcdDzlcl8Y1eKa8SKQkXImtjGm-4GuR-XWY768fw5ZQoh7tIBPV09ipVskaKSDzoAWEvU9KxzumbETzIeFsTB5c2CKChONjhtVkaHlhusibGFVcN7AuwV1VD7LuSG-YBUDHWGfDrrcCX46HeNFsEruiC6PVyBdZzbFfmWVeTHLMvAzsqSKriw480c"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-[.active]:opacity-100"></div>
+</div>
+<!-- Gallery Item 3 -->
+<div class="expand-item group relative overflow-hidden rounded-3xl transition-all duration-500 ease-in-out cursor-pointer h-96 w-20 [&amp;.active]:w-96 flex-shrink-0">
+<img alt="A high-end macro shot of a makeup artist applying soft, glowing highlighter to a client's cheekbone." class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHW58bzDfqqRgMnl0p_DsaZ6eSv4sg1N8s-Tsgpu46hzkLveccckYQEC0qXHVFG4WA39DXVFBRoCGB-iEm7CQ0D3XkGuvSSH0aWJn4Gh-iJDKOScu10JpbXoO55DwvQ3i-xpNIiXmkTVUBEZfRN1d4V4H7RVw7Xf4M4hiDt0laq7npxns8zpSMK0GzGdehxP6RXcPvnWjNgiXo0b3XOnuPDnCYQ-sUGwSHNLWblzI0iyv5Oftj4fCpzwxmBcz7x0lO9DR_xu5rTaw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-[.active]:opacity-100"></div>
+</div>
+<!-- Gallery Item 4 -->
+<div class="expand-item group relative overflow-hidden rounded-3xl transition-all duration-500 ease-in-out cursor-pointer h-96 w-20 [&amp;.active]:w-96 flex-shrink-0">
+<img alt="A beautifully composed flat lay of premium skincare bottles and tools arranged neatly on a pristine marble surface." class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsahQ0CUZuxFQq9DrbkcJqx3s-whn3oAwEWcIBCnbtVpSYYGYd2UWZ73K6rzWFkdWrg43O_f9wI5VgPNWn4Rf0GkGP-X9oEpj6BhuZ5fmI3Dz08t_e7S-3YOVAA0E3-GXsgMYhBgEDkwaQ0QQSXJrcB8n1v9xtbMmxY0dpgJJcxPoBCW-WVmdGH-TkBEj9hSH_pfR76hyoSlVn92mpFp3IK1-Lc7kTLXvJjW86z6ZlVsLS3mg8jVKGLo5xy5juSjj_ZHBAZGdKoBQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-[.active]:opacity-100"></div>
+</div>
+<!-- Gallery Item 5 -->
+<div class="expand-item group relative overflow-hidden rounded-3xl transition-all duration-500 ease-in-out cursor-pointer h-96 w-20 [&amp;.active]:w-96 flex-shrink-0">
+<img alt="A profile shot of a client with a sleek, precise bob haircut, showcasing a rich, dark espresso color." class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZXmou4wUwamrFQjl1uLlMvzE3VVfyvADJN3cEH8S5WKQOxCqrPhY9-TS93wYNAmB1UXqvim5inLbHPtkDYZtX1DQuOHg3aLDoM8uK45NOEiZEqnc0tOIJG5C-TQ3zaPcP7m05HLamc7E-fsk48qnihbZ3SOOtsQC7TDD6rkumqbI6wVSCCuhntXVumMHzvENgRH-e0KPK-6RBsiZ10GQPCq0sFOpAK4wmwOL0bI-hizqklLeUJE2kZ48_T9Sn8W42ZLpRgvLm5ys"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-[.active]:opacity-100"></div>
+</div>
+<!-- Gallery Item 6 -->
+<div class="expand-item group relative overflow-hidden rounded-3xl transition-all duration-500 ease-in-out cursor-pointer h-96 w-20 [&amp;.active]:w-96 flex-shrink-0">
+<img alt="An artistic detail shot of a stylist's tools—metallic scissors and a carbon comb—resting on a clean white salon station." class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvLmHmkgoP3cDTv96uT8rmFxUdzMTf3VHpfPWJzsiHNtR3XCYQ1Nb6WV5vpBCuNe8n-Q4ZRDTpn2GfOJM5-Wrmgmi9Uo4mgDNZ_XLlnY2b8cU6IduhspeNMvKggnP7K0tAty7UPBcQ3fC8qAwS5SButuIv7I9L9brcuR7cRD322EEBj09ghCpcuDK2EqWHlNeroRvG782PYG-sXLFK7dnRUNtdK1RJc7v6utvOh6llB7RosZbsB0ZwkGG27Ys05xf7M-NtnwBrMcI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-[.active]:opacity-100"></div>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+        // Simple filter interaction for visual demonstration
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-primary', 'text-on-primary', 'border-primary');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.add('active', 'bg-primary', 'text-on-primary', 'border-primary');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+
+        // Hover Expand Gallery Interaction
+        const expandItems = document.querySelectorAll('.expand-item');
+        expandItems.forEach(item => {
+            // Hover logic
+            item.addEventListener('mouseenter', () => {
+                expandItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+            // Click/touch logic for mobile devices
+            item.addEventListener('click', () => {
+                expandItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+    </script>
+    </section>
+</body></html>
+
+
+
+
+
+
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura &amp; Bloom - Booking &amp; Contact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#41493b",
+                        "surface": "#faf9f6",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffe088",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline": "#747878",
+                        "surface-container-high": "#e9e8e5",
+                        "primary": "#000000",
+                        "surface-dim": "#dbdad7",
+                        "on-background": "#1a1c1a",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#faf9f6",
+                        "primary-fixed": "#e5e2e1",
+                        "outline-variant": "#c4c7c7",
+                        "primary-container": "#1c1b1b",
+                        "on-primary-container": "#858383",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#dde6d2",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#161e12",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e3e2e0",
+                        "on-surface-variant": "#444748",
+                        "on-secondary-container": "#745c00",
+                        "inverse-on-surface": "#f2f1ee",
+                        "inverse-surface": "#2f312f",
+                        "tertiary-fixed-dim": "#c0c9b7",
+                        "secondary": "#735c00",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-container-low": "#f4f3f1",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#574500",
+                        "secondary-container": "#fed65b",
+                        "tertiary-container": "#161e12",
+                        "surface-container": "#efeeeb",
+                        "on-tertiary-container": "#7e8776",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "background": "#faf9f6",
+                        "surface-container-highest": "#e3e2e0",
+                        "on-surface": "#1a1c1a",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-primary-fixed-variant": "#474746",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-sm": "8px",
+                        "margin-mobile": "20px",
+                        "unit-xs": "4px",
+                        "margin-desktop": "64px",
+                        "unit-xl": "64px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "unit-md": "16px",
+                        "unit-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "label-md": ["Montserrat"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .nav-link-hover {
+            position: relative;
+        }
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 50%;
+            background-color: #e9c349;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link-hover:hover::after {
+            width: 100%;
+        }
+        
+        /* Subtle input styling based on guidelines */
+        .aura-input {
+            border: none;
+            border-bottom: 1px solid #1a1c1a;
+            background-color: transparent;
+            border-radius: 0;
+            padding: 12px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            width: 100%;
+        }
+        .aura-input:focus {
+            outline: none;
+            border-bottom-color: #e9c349;
+            box-shadow: none;
+        }
+        
+        .aura-button {
+            background-color: #1a1c1a;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 16px 32px;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+        }
+        .aura-button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased">
+<section id="contact">
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative pt-unit-xl pb-unit-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-unit-xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-unit-sm text-primary">Connect with Aura &amp; Bloom</h1>
+<p class="font-body-md text-body-lg text-on-surface-variant max-w-2xl mx-auto">Schedule your personalized consultation or reach out with any inquiries. We look forward to welcoming you.</p>
+</div>
+</section>
+<!-- Main Content Layout -->
+<section class="px-margin-mobile md:px-margin-desktop pb-unit-xl max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-unit-xl">
+<!-- Left Column: Contact Info -->
+<div class="md:col-span-5 flex flex-col gap-unit-lg">
+<div class="bg-surface-container-lowest p-unit-lg shadow-[0_4px_30px_rgba(26,26,26,0.04)] rounded">
+<h2 class="font-headline-md text-headline-sm mb-unit-md text-primary border-b border-surface-variant pb-unit-sm">Contact Information</h2>
+<div class="flex flex-col gap-unit-md">
+<div class="flex items-start gap-unit-sm">
+<span class="material-symbols-outlined text-secondary-fixed-dim mt-1">location_on</span>
+<div>
+<h3 class="font-label-md text-label-md text-primary mb-1">Address</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">123 Serenity Boulevard, Suite 400<br/>Metropolis, NY 10001</p>
+</div>
+</div>
+<div class="flex items-start gap-unit-sm">
+<span class="material-symbols-outlined text-secondary-fixed-dim mt-1">call</span>
+<div>
+<h3 class="font-label-md text-label-md text-primary mb-1">Phone</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">+1 (555) 123-4567</p>
+</div>
+</div>
+<div class="flex items-start gap-unit-sm">
+<span class="material-symbols-outlined text-secondary-fixed-dim mt-1">mail</span>
+<div>
+<h3 class="font-label-md text-label-md text-primary mb-1">Email</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">concierge@auraandbloom.com</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-unit-lg shadow-[0_4px_30px_rgba(26,26,26,0.04)] rounded relative overflow-hidden">
+<!-- Decorative subtle gradient wash -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-fixed-dim opacity-10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+<h2 class="font-headline-md text-headline-sm mb-unit-md text-primary border-b border-surface-variant pb-unit-sm">Business Hours</h2>
+<ul class="flex flex-col gap-unit-sm font-body-md text-body-md text-on-surface-variant">
+<li class="flex justify-between"><span>Tuesday - Friday</span> <span>10:00 AM - 8:00 PM</span></li>
+<li class="flex justify-between"><span>Saturday</span> <span>9:00 AM - 6:00 PM</span></li>
+<li class="flex justify-between"><span>Sunday</span> <span>11:00 AM - 5:00 PM</span></li>
+<li class="flex justify-between text-outline"><span>Monday</span> <span>Closed</span></li>
+</ul>
+</div>
+</div>
+<!-- Right Column: Booking Form -->
+<div class="md:col-span-7">
+<div class="bg-surface-container-lowest p-unit-lg md:p-[48px] shadow-[0_4px_30px_rgba(26,26,26,0.04)] rounded h-full">
+<h2 class="font-headline-md text-headline-md mb-unit-sm text-primary">Request an Appointment</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-unit-lg">Please fill out the form below. Our concierge will contact you shortly to confirm your booking.</p>
+<form class="flex flex-col gap-unit-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-lg">
+<div>
+<label class="sr-only" for="first-name">First Name</label>
+<input class="aura-input" id="first-name" placeholder="First Name" type="text"/>
+</div>
+<div>
+<label class="sr-only" for="last-name">Last Name</label>
+<input class="aura-input" id="last-name" placeholder="Last Name" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-lg">
+<div>
+<label class="sr-only" for="email">Email Address</label>
+<input class="aura-input" id="email" placeholder="Email Address" type="email"/>
+</div>
+<div>
+<label class="sr-only" for="phone">Phone Number</label>
+<input class="aura-input" id="phone" placeholder="Phone Number" type="tel"/>
+</div>
+</div>
+<div>
+<label class="sr-only" for="service">Select a Service</label>
+<select class="aura-input text-on-surface-variant appearance-none bg-transparent" id="service">
+<option disabled="" selected="" value="">Select a Service Area...</option>
+<option value="hair">Hair Styling &amp; Treatment</option>
+<option value="skin">Skincare &amp; Facials</option>
+<option value="massage">Massage Therapy</option>
+<option value="consultation">General Consultation</option>
+</select>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-lg">
+<div>
+<label class="sr-only" for="date">Preferred Date</label>
+<input class="aura-input text-on-surface-variant" id="date" type="date"/>
+</div>
+<div>
+<label class="sr-only" for="time">Preferred Time</label>
+<select class="aura-input text-on-surface-variant appearance-none bg-transparent" id="time">
+<option disabled="" selected="" value="">Preferred Time...</option>
+<option value="morning">Morning (10AM - 12PM)</option>
+<option value="afternoon">Afternoon (12PM - 4PM)</option>
+<option value="evening">Evening (4PM - 8PM)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="sr-only" for="notes">Additional Notes</label>
+<textarea class="aura-input resize-none" id="notes" placeholder="Additional details or specific requests..." rows="3"></textarea>
+</div>
+<div class="mt-unit-sm">
+<button class="aura-button w-full md:w-auto" type="button">Submit Request</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Map Section -->
+<section class="w-full h-[400px] mt-unit-xl relative">
+<!-- Using a stylized placeholder for the map to maintain the clean aesthetic -->
+<div class="w-full h-full bg-surface-container-highest relative overflow-hidden flex items-center justify-center">
+<img alt="Map showing location" class="absolute inset-0 w-full h-full object-cover opacity-40 grayscale" data-alt="A stylized, high-end map visualization representing a premium salon location in a major metropolitan area. The map uses a minimalist, light-mode aesthetic with soft cream and off-white tones, accented by subtle champagne gold lines indicating major streets. The lighting is soft and ambient, creating a sophisticated, quiet luxury mood suitable for an editorial magazine layout. The overall composition is clean and airy, avoiding busy topographical details in favor of elegant abstraction." data-location="Metropolis, NY" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAul-U4vGLgxbzYid1jbpi3zKxhhspnC1KJU6IPO5EIxyeEv0HJ3r2qJ2shQbeucBDNWL6RF5xEwUHu9xuAn-rxYCnze3XhBm7ZPpnilxEHm1LecsN1YVDog3tPCrNRkiw7Jnf-W5Rjjqjn1oh6FzTL8Na1_es1EXtxa7VH30lPp3D2FulwV4InUzfLJsux9YgqQm7vqVD9cgxUOcfYO3O5UTeLJk1ZvJFPDorglbtfBNu0UiUXlM0OVqM5c1zY6XyP_93JpF3_v4Q"/>
+<div class="relative z-10 bg-surface px-unit-lg py-unit-md shadow-[0_4px_30px_rgba(26,26,26,0.04)] text-center rounded flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-3xl mb-2">pin_drop</span>
+<h3 class="font-headline-md text-headline-sm text-primary">Aura &amp; Bloom</h3>
+<p class="font-body-md text-label-sm text-on-surface-variant mt-1">123 Serenity Boulevard</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Shared Component: Footer -->
+<footer class="bg-surface-container-low dark:bg-tertiary-container full-width mt-unit-xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-unit-xl max-w-container-max mx-auto">
+<div class="flex flex-col gap-unit-md col-span-1 md:col-span-2">
+<div class="font-display-lg text-headline-sm text-primary dark:text-on-tertiary-container">
+                    Aura &amp; Bloom
+                </div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-fixed-variant max-w-xs">
+                    A sanctuary for sophisticated self-care, where quiet luxury meets professional craftsmanship.
+                </p>
+</div>
+<div class="flex flex-col gap-unit-md col-span-1">
+<h4 class="font-headline-md text-headline-sm text-primary dark:text-on-tertiary-container">Links</h4>
+<nav class="flex flex-col gap-unit-sm">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Careers</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">FAQ</a>
+</nav>
+</div>
+<div class="flex flex-col gap-unit-md col-span-1 justify-end">
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-fixed-variant">
+                    © 2024 Aura &amp; Bloom. All rights reserved.
+                </p>
+</div>
+</div>
+</footer>
+</section>
+</body></html>
